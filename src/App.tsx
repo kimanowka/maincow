@@ -4,7 +4,6 @@ import { Documents } from "./components/Documents";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { Reviews } from "./components/Reviews";
 import { Services } from "./components/Services";
 
 export const App = () => (
@@ -15,7 +14,6 @@ export const App = () => (
       <About />
       <Services />
       <Documents />
-      <Reviews />
       <Contact />
     </main>
     <Footer />

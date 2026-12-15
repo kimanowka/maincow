@@ -11,7 +11,8 @@ import { NAV_LINKS } from "./navLinks";
 
 const STUCK_OFFSET_PX = 60;
 
-const BURGER_LINE = "absolute top-1/2 left-1/2 h-[1.4px] w-4 -translate-x-1/2 bg-current transition-all duration-400 ease-soft";
+const BURGER_LINE =
+  "absolute top-1/2 left-1/2 h-[1.4px] w-4 -translate-x-1/2 bg-current transition-all duration-400 ease-soft";
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -40,7 +41,6 @@ export const Header = () => {
         isStuck
           ? "border-line bg-cream/92 py-3.5 text-ink"
           : "border-transparent py-[22px] text-cream",
-        // backdrop-filter делает шапку containing block для fixed-меню и обрезает его
         isStuck && !isMenuOpen && "backdrop-blur-[14px] backdrop-saturate-120",
       )}
     >
@@ -48,8 +48,8 @@ export const Header = () => {
         <a href={toAnchor(SECTION.top)} className="flex items-center gap-[13px]">
           <LogoMark />
           <span className="flex flex-col leading-[1.15]">
-            <span className="font-serif text-[19px] tracking-[.01em]">{SITE.fullName}</span>
-            <span className="mt-[3px] text-[9.5px] tracking-[.19em] uppercase opacity-62">
+            <span className="font-serif text-[24px] tracking-[.01em]">{SITE.fullName}</span>
+            <span className="mt-[3px] text-[13px] tracking-[.19em] uppercase opacity-62">
               пластический хирург
             </span>
           </span>
@@ -69,8 +69,8 @@ export const Header = () => {
               href={toAnchor(id)}
               onClick={closeMenu}
               className={cn(
-                "relative py-2 font-serif text-[clamp(28px,7vw,40px)] font-light opacity-90 transition-opacity",
-                "md:py-1 md:font-sans md:text-[12.5px] md:font-normal md:tracking-[.09em] md:uppercase md:hover:opacity-100",
+                "relative py-2 font-serif text-[clamp(36px,8.5vw,52px)] font-light opacity-90 transition-opacity",
+                "md:py-1 md:font-sans md:text-[16px] md:font-normal md:tracking-[.09em] md:uppercase md:hover:opacity-100",
                 "md:after:absolute md:after:bottom-0 md:after:left-0 md:after:h-px md:after:w-full md:after:origin-left md:after:bg-current md:after:transition-transform md:after:duration-400 md:hover:after:scale-x-100",
                 id === activeSectionId
                   ? "md:opacity-100 md:after:scale-x-100"
@@ -87,7 +87,7 @@ export const Header = () => {
           >
             Записаться на консультацию
           </a>
-          <a href={SITE.phoneHref} className="mt-4 text-[15px] tracking-[.02em] md:hidden">
+          <a href={SITE.phoneHref} className="mt-4 text-[19px] tracking-[.02em] md:hidden">
             {SITE.phoneDisplay}
           </a>
         </nav>
@@ -95,7 +95,7 @@ export const Header = () => {
         <div className="flex items-center gap-4">
           <a
             href={SITE.phoneHref}
-            className="text-[13.5px] tracking-[.02em] whitespace-nowrap opacity-90 transition-opacity hover:opacity-100 max-md:hidden"
+            className="text-[17px] tracking-[.02em] whitespace-nowrap opacity-90 transition-opacity hover:opacity-100 max-md:hidden"
           >
             {SITE.phoneDisplay}
           </a>

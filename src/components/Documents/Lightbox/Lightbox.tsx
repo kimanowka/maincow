@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent, type TouchEvent } from "react";
+import { useCallback, useEffect, useRef, ViewTransition, type MouseEvent, type TouchEvent } from "react";
 
 import { useBodyScrollLock } from "../../../hooks/useBodyScrollLock";
 import { cn } from "../../../utils/cn";
@@ -12,11 +12,12 @@ const CONTROL =
 interface LightboxProps {
   items: readonly DocumentItem[];
   index: number;
+  sharedName: string;
   onIndexChange: (index: number) => void;
   onClose: () => void;
 }
 
-export const Lightbox = ({ items, index, onIndexChange, onClose }: LightboxProps) => {
+export const Lightbox = ({ items, index, sharedName, onIndexChange, onClose }: LightboxProps) => {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const touchStartXRef = useRef<number | null>(null);
   const item = items[index];
@@ -32,19 +33,21 @@ export const Lightbox = ({ items, index, onIndexChange, onClose }: LightboxProps
     };
   }, []);
 
-  const showByOffset = (offset: number) =>
-    onIndexChange((index + offset + items.length) % items.length);
+  const showByOffset = useCallback(
+    (offset: number) => onIndexChange((index + offset + items.length) % items.length),
+    [index, items.length, onIndexChange],
+  );
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
-      if (event.key === "ArrowLeft") onIndexChange((index - 1 + items.length) % items.length);
-      if (event.key === "ArrowRight") onIndexChange((index + 1) % items.length);
+      if (event.key === "ArrowLeft") showByOffset(-1);
+      if (event.key === "ArrowRight") showByOffset(1);
     };
 
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [index, items.length, onClose, onIndexChange]);
+  }, [onClose, showByOffset]);
 
   const handleBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) onClose();
@@ -71,47 +74,31 @@ export const Lightbox = ({ items, index, onIndexChange, onClose }: LightboxProps
       onClick={handleBackdropClick}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="fixed inset-0 z-200 flex animate-fade-in items-center justify-center gap-[clamp(10px,2vw,32px)] bg-night/92 p-[clamp(20px,4vw,48px)] backdrop-blur-sm"
+      className="fixed inset-0 z-200 flex items-center justify-center gap-[clamp(10px,2vw,32px)] bg-night/92 p-[clamp(20px,4vw,48px)] backdrop-blur-sm"
     >
       <button
         ref={closeButtonRef}
         type="button"
         aria-label="Закрыть"
         onClick={onClose}
-        className={cn(
-          CONTROL,
-          "absolute top-[clamp(16px,2.4vw,32px)] right-[clamp(16px,2.4vw,32px)] grid",
-        )}
+        className={cn(CONTROL, "absolute top-[clamp(16px,2.4vw,32px)] right-[clamp(16px,2.4vw,32px)] grid")}
       >
         ✕
       </button>
-      <button
-        type="button"
-        aria-label="Предыдущий"
-        onClick={() => showByOffset(-1)}
-        className={cn(CONTROL, "hidden sm:grid")}
-      >
+      <button type="button" aria-label="Предыдущий" onClick={() => showByOffset(-1)} className={cn(CONTROL, "hidden sm:grid")}>
         ←
       </button>
-      <figure
-        key={item.src}
-        className="flex max-h-[88vh] max-w-full animate-rise-in-fast flex-col gap-4 sm:max-w-[min(560px,72vw)]"
-      >
-        <img
-          src={item.src}
-          alt={item.caption}
-          className="max-h-[78vh] max-w-full rounded bg-white object-contain shadow-[0_30px_80px_-30px_rgb(0_0_0/.8)]"
-        />
-        <figcaption className="text-center text-[13px] tracking-[.04em] text-cream/75">
-          {item.caption}
-        </figcaption>
+      <figure className="flex max-h-[88vh] max-w-full flex-col gap-4 sm:max-w-[min(1040px,92vw)]">
+        <ViewTransition name={sharedName} share="diploma" update="diploma-swap" enter="none" exit="none" default="none">
+          <img
+            src={item.src}
+            alt={item.caption}
+            className="max-h-[78vh] max-w-full rounded bg-white object-contain shadow-[0_30px_80px_-30px_rgb(0_0_0/.8)]"
+          />
+        </ViewTransition>
+        <figcaption className="text-center text-[17px] tracking-[.04em] text-cream/75">{item.caption}</figcaption>
       </figure>
-      <button
-        type="button"
-        aria-label="Следующий"
-        onClick={() => showByOffset(1)}
-        className={cn(CONTROL, "hidden sm:grid")}
-      >
+      <button type="button" aria-label="Следующий" onClick={() => showByOffset(1)} className={cn(CONTROL, "hidden sm:grid")}>
         →
       </button>
     </div>

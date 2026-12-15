@@ -1,4 +1,5 @@
-import heroImage from "../../assets/hero-doctor.jpg";
+import backdropImage from "../../assets/hero-backdrop.jpg";
+import portraitImage from "../../assets/hero-doctor.webp";
 import { SECTION, toAnchor } from "../../config/sections";
 import { EXTERNAL_LINK_PROPS, SITE } from "../../config/site";
 import { cn } from "../../utils/cn";
@@ -6,14 +7,30 @@ import { PhoneIcon, TelegramIcon, WhatsAppIcon } from "../icons";
 import { buttonClassName, Eyebrow } from "../ui";
 
 const VEIL_BACKGROUND = [
-  "linear-gradient(to top, rgb(12 10 8 / .9) 0%, rgb(12 10 8 / .52) 38%, rgb(12 10 8 / .14) 72%, rgb(12 10 8 / .34) 100%)",
-  "linear-gradient(to right, rgb(12 10 8 / .55) 0%, rgb(12 10 8 / .06) 60%)",
+  "linear-gradient(to top, rgb(12 10 8 / .98) 0%, rgb(12 10 8 / .9) 14%, rgb(12 10 8 / .55) 32%, rgb(12 10 8 / .14) 54%, rgb(12 10 8 / .22) 100%)",
+  "linear-gradient(to bottom, rgb(12 10 8 / .82) 0%, rgb(12 10 8 / .48) 14%, rgb(12 10 8 / .16) 28%, transparent 40%)",
+  "linear-gradient(to right, rgb(12 10 8 / .55) 0%, rgb(12 10 8 / .04) 58%)",
 ].join(", ");
 
 const RAIL_LINKS = [
-  { href: SITE.whatsapp, label: "WhatsApp", Icon: WhatsAppIcon, isExternal: true },
-  { href: SITE.telegram, label: "Telegram", Icon: TelegramIcon, isExternal: true },
-  { href: SITE.phoneHref, label: "Позвонить", Icon: PhoneIcon, isExternal: false },
+  {
+    href: SITE.whatsapp,
+    label: "WhatsApp",
+    Icon: WhatsAppIcon,
+    isExternal: true,
+  },
+  {
+    href: SITE.telegram,
+    label: "Telegram",
+    Icon: TelegramIcon,
+    isExternal: true,
+  },
+  {
+    href: SITE.phoneHref,
+    label: "Позвонить",
+    Icon: PhoneIcon,
+    isExternal: false,
+  },
 ] as const;
 
 export const Hero = () => (
@@ -22,27 +39,36 @@ export const Hero = () => (
     className="relative isolate flex min-h-svh items-end overflow-hidden bg-ink"
   >
     <img
-      src={heroImage}
-      alt="Портрет пластического хирурга"
-      fetchPriority="high"
-      className="absolute inset-0 size-full animate-hero-zoom object-cover object-[50%_28%]"
+      src={backdropImage}
+      alt=""
+      className="absolute inset-0 size-full object-cover"
     />
-    <div className="absolute inset-0 z-1" style={{ background: VEIL_BACKGROUND }} />
+    <div className="pointer-events-none absolute inset-x-0 top-12 bottom-0 z-1 flex justify-center md:top-16 md:bottom-6 md:items-end">
+      <img
+        src={portraitImage}
+        alt="Портрет пластического хирурга Александра Манько"
+        fetchPriority="high"
+        className="h-[108%] w-auto max-w-[min(148vw,860px)] object-cover object-[center_12%] md:h-auto md:max-h-full md:max-w-[min(48vw,620px)] md:object-contain md:object-bottom"
+      />
+    </div>
+    <div
+      className="absolute inset-0 z-2"
+      style={{ background: VEIL_BACKGROUND }}
+    />
 
-    <div className="relative z-2 mx-auto w-full max-w-site px-pad pb-24 text-cream md:pr-[calc(var(--spacing-pad)+70px)] md:pb-[clamp(56px,8vw,110px)]">
-      <div className="animate-rise-in [animation-delay:120ms]">
+    <div className="relative z-3 mx-auto w-full max-w-site px-pad pb-24 text-cream md:pr-[calc(var(--spacing-pad)+70px)] md:pb-[clamp(56px,8vw,110px)]">
+      <div className="[text-shadow:0_2px_18px_rgb(12_10_8/.72),0_1px_2px_rgb(12_10_8/.55)]">
         <Eyebrow light>Эстетическая хирургия · Санкт‑Петербург</Eyebrow>
+        <h1 className="mb-[26px] flex flex-col font-serif text-[clamp(64px,17vw,108px)] leading-[.88] font-light tracking-[-.025em] sm:text-[clamp(72px,13vw,184px)]">
+          <span>{SITE.firstName}</span>
+          <span className="pl-[clamp(0px,6vw,86px)] opacity-94">{SITE.lastName}</span>
+        </h1>
+        <p className="mb-10 max-w-[560px] text-[clamp(18px,1.5vw,22px)] leading-[1.7] font-light text-cream/78">
+          Пластический хирург.
+          <br className="max-sm:hidden" /> Не броско, но заметно.
+        </p>
       </div>
-      <h1 className="mb-[26px] flex animate-rise-in flex-col font-serif text-[clamp(48px,15vw,80px)] leading-[.88] font-light tracking-[-.025em] [animation-delay:240ms] sm:text-[clamp(56px,11.5vw,158px)]">
-        <span>{SITE.firstName}</span>
-        <span className="pl-[clamp(0px,6vw,86px)] opacity-94">{SITE.lastName}</span>
-      </h1>
-      <p className="mb-10 max-w-[520px] animate-rise-in text-[clamp(14.5px,1.25vw,17.5px)] leading-[1.7] font-light text-cream/78 [animation-delay:360ms]">
-        Пластический хирург.
-        <br className="max-sm:hidden" /> Не броско, но заметно.
-      </p>
-
-      <div className="flex animate-rise-in flex-col gap-3.5 [animation-delay:480ms] sm:flex-row sm:flex-wrap">
+      <div className="flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
         <a
           href={toAnchor(SECTION.contact)}
           className={cn(
@@ -61,7 +87,7 @@ export const Hero = () => (
       </div>
     </div>
 
-    <div className="absolute bottom-[38px] left-pad z-3 flex animate-rise-in gap-3 [animation-delay:600ms] md:right-[clamp(14px,2.4vw,40px)] md:bottom-[clamp(56px,8vw,110px)] md:left-auto md:flex-col">
+    <div className="absolute bottom-[38px] left-pad z-3 flex gap-3 md:right-[clamp(14px,2.4vw,40px)] md:bottom-[clamp(56px,8vw,110px)] md:left-auto md:flex-col">
       {RAIL_LINKS.map(({ href, label, Icon, isExternal }) => (
         <a
           key={label}
@@ -69,10 +95,7 @@ export const Hero = () => (
           aria-label={label}
           title={label}
           {...(isExternal && EXTERNAL_LINK_PROPS)}
-          className={cn(
-            "grid size-[46px] place-items-center rounded-full border border-cream/30 text-cream/92 transition duration-350 ease-soft",
-            "hover:-translate-y-0.5 hover:border-cream hover:bg-cream hover:text-ink",
-          )}
+          className="grid size-[46px] place-items-center rounded-full border border-cream/30 text-cream/92 transition duration-350 ease-soft hover:-translate-y-0.5 hover:border-cream hover:bg-cream hover:text-ink"
         >
           <Icon />
         </a>

@@ -9,7 +9,7 @@ interface SectionProps {
 }
 
 export const Section = ({ id, className, children }: SectionProps) => (
-  <section id={id} className={cn("py-16 sm:py-section", className)}>
+  <section id={id} className={cn("py-section", className)}>
     {children}
   </section>
 );

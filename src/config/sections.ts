@@ -3,7 +3,6 @@ export const SECTION = {
   about: "about",
   services: "services",
   documents: "documents",
-  reviews: "reviews",
   contact: "contact",
 } as const;
 

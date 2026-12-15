@@ -7,42 +7,28 @@
   --breakpoint-md: 61.3125rem;
   --breakpoint-lg: 70.0625rem;
 
-  --color-cream: #f7f4ef;
-  --color-sand: #efeae1;
-  --color-ink: #17140f;
-  --color-ink-soft: #3b352c;
+  --color-cream: #f4f1eb;
+  --color-sand: #e9e4db;
+  --color-ink: #1a1714;
+  --color-ink-soft: #3c362f;
   --color-night: #0c0a08;
-  --color-muted: #8a8174;
-  --color-line: #dcd4c7;
-  --color-accent: #a8895e;
-  --color-accent-dark: #8e7048;
+  --color-muted: #746c62;
+  --color-line: #ddd6cc;
+  --color-accent: #8f734c;
+  --color-accent-dark: #745c3b;
   --color-error: #c0674f;
 
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  --spacing-pad: clamp(20px, 5vw, 72px);
-  --spacing-section: clamp(68px, 9vw, 140px);
+  --spacing-pad: clamp(20px, 4vw, 48px);
+  --spacing-section: clamp(52px, 6vw, 88px);
   --container-site: 1400px;
 
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 
-  --animate-rise-in: rise-in 0.95s var(--ease-soft) both;
-  --animate-rise-in-fast: rise-in 0.5s var(--ease-soft) both;
-  --animate-fade-in: fade-in 0.3s var(--ease-soft);
-  --animate-hero-zoom: hero-zoom 14s var(--ease-soft) forwards;
   --animate-scroll-dot: scroll-dot 2.4s ease-in-out infinite;
 
-  @keyframes rise-in {
-    from {
-      opacity: 0;
-      transform: translateY(26px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
   @keyframes fade-in {
     from {
       opacity: 0;
@@ -51,12 +37,9 @@
       opacity: 1;
     }
   }
-  @keyframes hero-zoom {
-    from {
-      transform: scale(1.07);
-    }
+  @keyframes fade-out {
     to {
-      transform: scale(1);
+      opacity: 0;
     }
   }
   @keyframes scroll-dot {
@@ -67,13 +50,6 @@
     100% {
       transform: translateY(56px);
     }
-  }
-}
-
-@utility scrollbar-none {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
   }
 }
 
@@ -93,6 +69,40 @@
   }
 }
 
+/* Корневой кадр не держим: иначе снимок прошлой страницы перекрывает новый диплом. */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.01s;
+}
+::view-transition-old(root) {
+  opacity: 0;
+}
+
+::view-transition-group(.diploma) {
+  animation-duration: 0.4s;
+  animation-timing-function: var(--ease-soft);
+}
+::view-transition-old(.diploma) {
+  animation: fade-out 0.18s var(--ease-soft) both;
+}
+::view-transition-new(.diploma) {
+  animation: fade-in 0.28s var(--ease-soft) both;
+  height: 100%;
+  object-fit: contain;
+}
+
+::view-transition-group(.diploma-swap) {
+  animation-duration: 0.22s;
+  animation-timing-function: var(--ease-soft);
+}
+::view-transition-old(.diploma-swap) {
+  animation: fade-out 0.22s var(--ease-soft) both;
+}
+::view-transition-new(.diploma-swap) {
+  animation: fade-in 0.22s var(--ease-soft) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -102,5 +112,11 @@
   }
   html {
     scroll-behavior: auto;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
   }
 }

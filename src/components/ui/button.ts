@@ -8,9 +8,9 @@ const VARIANTS = {
 } as const;
 
 const SIZES = {
-  sm: "h-[42px] px-5 text-xs",
-  md: "h-[52px] px-[26px] text-[13.5px]",
-  lg: "h-[54px] px-[34px] text-[13.5px] sm:h-[58px]",
+  sm: "h-[46px] px-5 text-base",
+  md: "h-[54px] px-[26px] text-[17px]",
+  lg: "h-[58px] px-[34px] text-[17px] sm:h-[62px]",
 } as const;
 
 interface ButtonClassNameOptions {

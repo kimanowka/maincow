@@ -20,10 +20,10 @@ export const Services = () => (
       <SectionHead
         eyebrow="Направления"
         title="Операции"
-        description="Полный спектр эстетической хирургии — лицо, грудь, тело. Карточки с описанием и ценами добавим на следующем этапе."
+        description="Лицо, грудь и тело. Объём операции обсуждаем на консультации."
       />
 
-      <div className="grid gap-px border border-line bg-line md:grid-cols-3">
+      <div className="grid border-t border-line md:grid-cols-3">
         {SERVICES.map(({ title, text }, index) => (
           <ServiceCard key={title} index={index + 1} title={title} text={text} />
         ))}

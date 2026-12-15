@@ -1,6 +1,5 @@
 import { SECTION } from "../../config/sections";
 import { EXTERNAL_LINK_PROPS, SITE } from "../../config/site";
-import { cn } from "../../utils/cn";
 import { PhoneIcon, TelegramIcon, WhatsAppIcon } from "../icons";
 import { Container, Eyebrow, Heading, Section } from "../ui";
 import { ContactForm } from "./ContactForm";
@@ -11,7 +10,6 @@ const MESSENGERS = [
     title: "WhatsApp",
     subtitle: "Написать напрямую",
     Icon: WhatsAppIcon,
-    iconClassName: "bg-[#25d366]",
     isExternal: true,
   },
   {
@@ -19,7 +17,6 @@ const MESSENGERS = [
     title: "Telegram",
     subtitle: "Написать напрямую",
     Icon: TelegramIcon,
-    iconClassName: "bg-[#2aabee]",
     isExternal: true,
   },
   {
@@ -27,7 +24,6 @@ const MESSENGERS = [
     title: SITE.phoneDisplay,
     subtitle: "Позвонить",
     Icon: PhoneIcon,
-    iconClassName: "bg-ink",
     isExternal: false,
   },
 ] as const;
@@ -43,7 +39,7 @@ const DETAILS = [
 
 export const Contact = () => (
   <Section id={SECTION.contact} className="bg-cream">
-    <Container className="grid items-start gap-[clamp(40px,6vw,100px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)]">
+    <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-16">
       <div className="max-w-[520px]">
         <Eyebrow>Связаться</Eyebrow>
         <Heading>
@@ -51,13 +47,13 @@ export const Contact = () => (
           <br />
           на консультацию
         </Heading>
-        <p className="mb-[18px] text-muted">
+        <p className="mb-[18px] text-[19px] text-muted">
           Оставьте заявку — я или ассистент свяжемся с вами в течение рабочего дня. Или напишите
           напрямую в удобный мессенджер.
         </p>
 
-        <div className="mt-[34px] mb-10 grid gap-2.5">
-          {MESSENGERS.map(({ href, title, subtitle, Icon, iconClassName, isExternal }) => (
+        <div className="mt-7 mb-8 grid gap-2">
+          {MESSENGERS.map(({ href, title, subtitle, Icon, isExternal }) => (
             <a
               key={title}
               href={href}
@@ -65,25 +61,22 @@ export const Contact = () => (
               className="flex items-center gap-4 rounded-[14px] border border-line bg-cream px-[18px] py-3.5 transition duration-350 ease-soft hover:translate-x-1 hover:border-ink"
             >
               <span
-                className={cn(
-                  "grid size-10 flex-none place-items-center rounded-full text-white",
-                  iconClassName,
-                )}
+                className="grid size-10 flex-none place-items-center rounded-full bg-ink text-cream"
               >
                 <Icon />
               </span>
               <span>
-                <strong className="block text-[14.5px] font-medium">{title}</strong>
-                <small className="mt-px block text-xs text-muted">{subtitle}</small>
+                <strong className="block text-[18px] font-medium">{title}</strong>
+                <small className="mt-px block text-base text-muted">{subtitle}</small>
               </span>
             </a>
           ))}
         </div>
 
-        <div className="grid gap-2.5 text-sm">
+        <div className="grid gap-2.5 text-lg">
           {DETAILS.map(({ label, value }) => (
             <p key={label} className="flex flex-col gap-0.5 text-ink-soft sm:flex-row sm:gap-3.5">
-              <span className="pt-0.5 text-xs tracking-[.1em] text-muted uppercase sm:flex-[0_0_82px]">
+              <span className="pt-0.5 text-base tracking-[.1em] text-muted uppercase sm:flex-[0_0_108px]">
                 {label}
               </span>
               {value}
@@ -92,9 +85,7 @@ export const Contact = () => (
         </div>
       </div>
 
-      <div className="max-w-[520px] lg:max-w-none">
-        <ContactForm />
-      </div>
+      <ContactForm />
     </Container>
   </Section>
 );

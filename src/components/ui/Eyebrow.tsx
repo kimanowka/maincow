@@ -10,7 +10,7 @@ interface EyebrowProps {
 export const Eyebrow = ({ light, children }: EyebrowProps) => (
   <p
     className={cn(
-      "mb-[22px] text-[11px] font-medium tracking-[.22em] uppercase",
+      "mb-3.5 text-[15px] font-medium tracking-[.18em] uppercase",
       light ? "text-cream/72" : "text-accent",
     )}
   >
