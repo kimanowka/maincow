@@ -3,10 +3,10 @@ import { Container, Section, SectionHead } from "../ui";
 import { ServiceCard } from "./ServiceCard";
 
 const SERVICES = [
-  { title: "Пластика лица", text: "Подтяжка, блефаропластика." },
+  { title: "Пластика лица", text: "Блефаропластика (пластика век), подтяжка." },
   {
     title: "Пластика груди",
-    text: "Увеличение, подтяжка, уменьшение, замена имплантатов, коррекция асимметрии.",
+    text: "Увеличение груди, подтяжка, уменьшение, замена имплантатов, коррекция асимметрии.",
   },
   {
     title: "Пластика тела",
@@ -20,12 +20,17 @@ export const Services = () => (
       <SectionHead
         eyebrow="Направления"
         title="Операции"
-        description="Лицо, грудь и тело. Объём операции обсуждаем на консультации."
+        description="Пластическая хирургия в Санкт-Петербурге: лицо, грудь и тело. Объём операции обсуждаем на консультации."
       />
 
       <div className="grid border-t border-line md:grid-cols-3">
         {SERVICES.map(({ title, text }, index) => (
-          <ServiceCard key={title} index={index + 1} title={title} text={text} />
+          <ServiceCard
+            key={title}
+            index={index + 1}
+            title={title}
+            text={text}
+          />
         ))}
       </div>
     </Container>
