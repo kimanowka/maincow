@@ -22,7 +22,7 @@ export const Field = ({ id, label, hint, error, children }: FieldProps) => (
       className="mb-[9px] block text-[15px] tracking-[.14em] text-muted uppercase"
     >
       {label}{" "}
-      {hint && <span className="text-[13px] tracking-normal normal-case opacity-70">{hint}</span>}
+      {hint && <span className="text-[15px] tracking-normal normal-case opacity-70">{hint}</span>}
     </label>
     {children}
     {error && <FieldError>{error}</FieldError>}

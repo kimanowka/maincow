@@ -16,8 +16,8 @@ export const Footer = () => (
       <div className="flex items-center gap-4">
         <LogoMark className="text-cream/70" />
         <div>
-          <p className="font-serif text-[24px] text-cream">{SITE.fullName}</p>
-          <p className="mt-1 text-[12px] tracking-[.18em] text-cream/50 uppercase">
+          <p className="font-serif text-[28px] text-cream">{SITE.fullName}</p>
+          <p className="mt-1 text-[14px] tracking-[.18em] text-cream/50 uppercase">
             пластический хирург, Санкт-Петербург
           </p>
         </div>
@@ -29,14 +29,14 @@ export const Footer = () => (
             key={label}
             href={href}
             {...(isExternal && EXTERNAL_LINK_PROPS)}
-            className="border-b border-transparent pb-[3px] text-[15px] tracking-[.03em] transition-colors duration-300 hover:border-cream/40 hover:text-cream"
+            className="border-b border-transparent pb-[3px] text-[17px] tracking-[.03em] transition-colors duration-300 hover:border-cream/40 hover:text-cream"
           >
             {label}
           </a>
         ))}
       </div>
 
-      <p className="max-w-[900px] text-[13px] leading-[1.75] text-cream/42">
+      <p className="max-w-[900px] text-[15px] leading-[1.75] text-cream/42">
         Информация на сайте не является публичной офертой и не заменяет консультацию врача.
         Имеются противопоказания, необходима консультация специалиста.
         <br />© {CURRENT_YEAR} {SITE.fullName}. Все права защищены.

@@ -125,7 +125,7 @@ export const ContactForm = () => {
             "after:absolute after:top-0.5 after:left-[5px] after:h-3 after:w-2 after:scale-0 after:rotate-40 after:border-r-[1.6px] after:border-b-[1.6px] after:border-white after:transition-transform after:duration-250 peer-checked:after:scale-100",
           )}
         />
-        <span className="text-[14px] leading-[1.5] text-muted">
+        <span className="text-[16px] leading-[1.5] text-muted">
           Согласен(на) на обработку персональных данных и с{" "}
           <a
             href={SITE.privacyPolicyUrl}
@@ -146,7 +146,7 @@ export const ContactForm = () => {
       <button type="submit" className={buttonClassName({ variant: "solid", size: "lg", fullWidth: true })}>
         Отправить заявку
       </button>
-      <p className="mt-4 text-[13px] leading-[1.55] text-muted">
+      <p className="mt-4 text-[15px] leading-[1.55] text-muted">
         Данные передаются напрямую врачу и не публикуются. Никакой рассылки и рекламы.
       </p>
 
@@ -155,8 +155,8 @@ export const ContactForm = () => {
           role="status"
           className="absolute inset-0 grid place-content-center gap-2 rounded-[20px] bg-white p-10 text-center"
         >
-          <strong className="mb-1.5 block font-serif text-[30px] font-normal">Заявка отправлена</strong>
-          <p className="text-base text-muted">Спасибо! Свяжемся с вами в ближайшее время.</p>
+          <strong className="mb-1.5 block font-serif text-[34px] font-normal">Заявка отправлена</strong>
+          <p className="text-lg text-muted">Спасибо! Свяжемся с вами в ближайшее время.</p>
         </div>
       )}
     </form>
