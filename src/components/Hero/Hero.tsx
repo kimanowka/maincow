@@ -58,14 +58,15 @@ export const Hero = () => (
 
     <div className="relative z-3 mx-auto w-full max-w-site px-pad pb-24 text-cream md:pr-[calc(var(--spacing-pad)+70px)] md:pb-[clamp(56px,8vw,110px)]">
       <div className="[text-shadow:0_2px_18px_rgb(12_10_8/.72),0_1px_2px_rgb(12_10_8/.55)]">
-        <Eyebrow light>Эстетическая хирургия · Санкт‑Петербург</Eyebrow>
+        <Eyebrow light className="text-[11px] sm:text-[15px]">
+          Эстетическая хирургия · Санкт‑Петербург
+        </Eyebrow>
         <h1 className="mb-[26px] flex flex-col font-serif text-[clamp(64px,17vw,108px)] leading-[.88] font-light tracking-[-.025em] sm:text-[clamp(72px,13vw,184px)]">
           <span>{SITE.firstName}</span>
           <span className="pl-[clamp(0px,6vw,86px)] opacity-94">{SITE.lastName}</span>
         </h1>
         <p className="mb-10 max-w-[560px] text-[clamp(18px,1.5vw,22px)] leading-[1.7] font-light text-cream/78">
           Пластический хирург.
-          <br className="max-sm:hidden" /> Не броско, но заметно.
         </p>
       </div>
       <div className="flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">

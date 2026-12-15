@@ -4,14 +4,16 @@ import { cn } from "../../utils/cn";
 
 interface EyebrowProps {
   light?: boolean;
+  className?: string;
   children: ReactNode;
 }
 
-export const Eyebrow = ({ light, children }: EyebrowProps) => (
+export const Eyebrow = ({ light, className, children }: EyebrowProps) => (
   <p
     className={cn(
-      "mb-3.5 text-[15px] font-medium tracking-[.18em] uppercase",
+      "mb-3.5 font-medium tracking-[.18em] uppercase",
       light ? "text-cream/72" : "text-accent",
+      className ?? "text-[15px]",
     )}
   >
     {children}
