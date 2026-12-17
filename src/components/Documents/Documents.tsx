@@ -1,5 +1,4 @@
 import { startTransition, useCallback, useState, ViewTransition } from "react";
-import { flushSync } from "react-dom";
 
 import { SECTION } from "../../config/sections";
 import { cn } from "../../utils/cn";
@@ -11,24 +10,14 @@ const transitionName = (index: number) => `diploma-${index}`;
 
 export const Documents = () => {
   const [openedIndex, setOpenedIndex] = useState<number | null>(null);
-  const [sharedName, setSharedName] = useState<string | null>(null);
 
   const show = useCallback((index: number) => {
-    startTransition(() => {
-      setOpenedIndex(index);
-      setSharedName((current) => current ?? transitionName(index));
-    });
+    startTransition(() => setOpenedIndex(index));
   }, []);
 
   const close = useCallback(() => {
-    if (openedIndex === null) return;
-
-    flushSync(() => setSharedName(transitionName(openedIndex)));
-    startTransition(() => {
-      setOpenedIndex(null);
-      setSharedName(null);
-    });
-  }, [openedIndex]);
+    startTransition(() => setOpenedIndex(null));
+  }, []);
 
   return (
     <Section id={SECTION.documents} className="bg-cream">
@@ -41,7 +30,13 @@ export const Documents = () => {
 
         <div className="grid items-start gap-[clamp(16px,2vw,28px)] sm:grid-cols-2">
           {DOCUMENTS.map((item, index) => {
-            const name = transitionName(index);
+            const image = (
+              <img
+                src={item.src}
+                alt={item.alt}
+                className="size-full object-contain object-center"
+              />
+            );
 
             return (
               <button
@@ -56,9 +51,11 @@ export const Documents = () => {
                     "transition duration-500 ease-soft group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_-18px_rgb(23_20_15/.35)]",
                   )}
                 >
-                  {sharedName !== name && (
-                    <ViewTransition name={name} share="diploma" enter="none" exit="none" default="none">
-                      <img src={item.src} alt={item.alt} className="size-full object-contain object-center" />
+                  {openedIndex === index ? (
+                    image
+                  ) : (
+                    <ViewTransition name={transitionName(index)} update="none">
+                      {image}
                     </ViewTransition>
                   )}
                 </span>
@@ -71,11 +68,10 @@ export const Documents = () => {
         </div>
       </Container>
 
-      {openedIndex !== null && sharedName !== null && (
+      {openedIndex !== null && (
         <Lightbox
           items={DOCUMENTS}
           index={openedIndex}
-          sharedName={sharedName}
           onIndexChange={show}
           onClose={close}
         />

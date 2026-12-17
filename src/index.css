@@ -29,19 +29,6 @@
 
   --animate-scroll-dot: scroll-dot 2.4s ease-in-out infinite;
 
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes fade-out {
-    to {
-      opacity: 0;
-    }
-  }
   @keyframes scroll-dot {
     0% {
       transform: translateY(-22px);
@@ -69,40 +56,6 @@
   }
 }
 
-/* Корневой кадр не держим: иначе снимок прошлой страницы перекрывает новый диплом. */
-::view-transition-group(root),
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.01s;
-}
-::view-transition-old(root) {
-  opacity: 0;
-}
-
-::view-transition-group(.diploma) {
-  animation-duration: 0.4s;
-  animation-timing-function: var(--ease-soft);
-}
-::view-transition-old(.diploma) {
-  animation: fade-out 0.18s var(--ease-soft) both;
-}
-::view-transition-new(.diploma) {
-  animation: fade-in 0.28s var(--ease-soft) both;
-  height: 100%;
-  object-fit: contain;
-}
-
-::view-transition-group(.diploma-swap) {
-  animation-duration: 0.22s;
-  animation-timing-function: var(--ease-soft);
-}
-::view-transition-old(.diploma-swap) {
-  animation: fade-out 0.22s var(--ease-soft) both;
-}
-::view-transition-new(.diploma-swap) {
-  animation: fade-in 0.22s var(--ease-soft) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -112,11 +65,5 @@
   }
   html {
     scroll-behavior: auto;
-  }
-  ::view-transition-old(*),
-  ::view-transition-new(*),
-  ::view-transition-group(*) {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
   }
 }

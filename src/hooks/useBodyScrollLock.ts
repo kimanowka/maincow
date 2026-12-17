@@ -1,7 +1,8 @@
-import { useLayoutEffect } from "react";
+import { useEffect } from "react";
 
 export const useBodyScrollLock = (isLocked: boolean) => {
-  useLayoutEffect(() => {
+  // После кадра: смена overflow до снимка обрывает View Transition.
+  useEffect(() => {
     if (!isLocked) return;
 
     const root = document.documentElement;

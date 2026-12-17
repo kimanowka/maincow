@@ -12,12 +12,11 @@ const CONTROL =
 interface LightboxProps {
   items: readonly DocumentItem[];
   index: number;
-  sharedName: string;
   onIndexChange: (index: number) => void;
   onClose: () => void;
 }
 
-export const Lightbox = ({ items, index, sharedName, onIndexChange, onClose }: LightboxProps) => {
+export const Lightbox = ({ items, index, onIndexChange, onClose }: LightboxProps) => {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const touchStartXRef = useRef<number | null>(null);
   const item = items[index];
@@ -26,10 +25,10 @@ export const Lightbox = ({ items, index, sharedName, onIndexChange, onClose }: L
 
   useEffect(() => {
     const lastFocused = document.activeElement;
-    closeButtonRef.current?.focus();
+    closeButtonRef.current?.focus({ preventScroll: true });
 
     return () => {
-      if (lastFocused instanceof HTMLElement) lastFocused.focus();
+      if (lastFocused instanceof HTMLElement) lastFocused.focus({ preventScroll: true });
     };
   }, []);
 
@@ -74,7 +73,7 @@ export const Lightbox = ({ items, index, sharedName, onIndexChange, onClose }: L
       onClick={handleBackdropClick}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="fixed inset-0 z-200 flex items-center justify-center gap-[clamp(10px,2vw,32px)] bg-night/92 p-[clamp(20px,4vw,48px)] backdrop-blur-sm"
+      className="fixed inset-0 z-200 flex items-center justify-center gap-[clamp(10px,2vw,32px)] bg-night/92 p-[clamp(20px,4vw,48px)]"
     >
       <button
         ref={closeButtonRef}
@@ -89,7 +88,7 @@ export const Lightbox = ({ items, index, sharedName, onIndexChange, onClose }: L
         ←
       </button>
       <figure className="flex max-h-[88vh] max-w-full flex-col gap-4 sm:max-w-[min(1040px,92vw)]">
-        <ViewTransition name={sharedName} share="diploma" update="diploma-swap" enter="none" exit="none" default="none">
+        <ViewTransition name={`diploma-${index}`}>
           <img
             src={item.src}
             alt={item.caption}

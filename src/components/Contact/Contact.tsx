@@ -28,11 +28,15 @@ const MESSENGERS = [
   },
 ] as const;
 
+const CLINIC_MAP_URL =
+  "https://yandex.ru/maps/?ll=30.345821,59.922627&z=17&pt=30.345821,59.922627&text=Health%20and%20beauty";
+
 const DETAILS = [
   {
     label: "Клиника",
     value:
       "«Health and beauty», г. Санкт-Петербург, ул. Достоевского, д. 40-44 (метро «Достоевская», «Владимирская» / «Звенигородская», «Лиговский проспект»)",
+    mapUrl: CLINIC_MAP_URL,
   },
   { label: "Приём", value: "Пн–Пт, 9:00–19:00" },
 ] as const;
@@ -48,8 +52,8 @@ export const Contact = () => (
           на консультацию
         </Heading>
         <p className="mb-[18px] text-[19px] text-muted">
-          Оставьте заявку — я или ассистент свяжемся с вами в течение рабочего дня. Или напишите
-          напрямую в удобный мессенджер.
+          Оставьте заявку — я или ассистент свяжемся с вами в течение рабочего
+          дня. Или напишите напрямую в удобный мессенджер.
         </p>
 
         <div className="mt-7 mb-8 grid gap-2">
@@ -60,26 +64,42 @@ export const Contact = () => (
               {...(isExternal && EXTERNAL_LINK_PROPS)}
               className="flex items-center gap-4 rounded-[14px] border border-line bg-cream px-[18px] py-3.5 transition duration-350 ease-soft hover:translate-x-1 hover:border-ink"
             >
-              <span
-                className="grid size-10 flex-none place-items-center rounded-full bg-ink text-cream"
-              >
+              <span className="grid size-10 flex-none place-items-center rounded-full bg-ink text-cream">
                 <Icon />
               </span>
               <span>
-                <strong className="block text-[18px] font-medium">{title}</strong>
-                <small className="mt-px block text-base text-muted">{subtitle}</small>
+                <strong className="block text-[18px] font-medium">
+                  {title}
+                </strong>
+                <small className="mt-px block text-base text-muted">
+                  {subtitle}
+                </small>
               </span>
             </a>
           ))}
         </div>
 
         <div className="grid gap-2.5 text-lg">
-          {DETAILS.map(({ label, value }) => (
-            <p key={label} className="flex flex-col gap-0.5 text-ink-soft sm:flex-row sm:gap-3.5">
+          {DETAILS.map((detail) => (
+            <p
+              key={detail.label}
+              className="flex flex-col gap-0.5 text-ink-soft sm:flex-row sm:gap-3.5"
+            >
               <span className="pt-0.5 text-base tracking-[.1em] text-muted uppercase sm:flex-[0_0_108px]">
-                {label}
+                {detail.label}
               </span>
-              {value}
+              <span>
+                {detail.value}
+                {"mapUrl" in detail && (
+                  <a
+                    href={detail.mapUrl}
+                    {...EXTERNAL_LINK_PROPS}
+                    className="mt-1 block w-fit text-base text-accent underline decoration-accent/30 underline-offset-[3px] transition-colors hover:text-accent-dark"
+                  >
+                    Посмотреть на карте
+                  </a>
+                )}
+              </span>
             </p>
           ))}
         </div>
