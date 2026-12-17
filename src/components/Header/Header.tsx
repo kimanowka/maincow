@@ -16,6 +16,7 @@ const BURGER_LINE =
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const isStuck = useScrolled(STUCK_OFFSET_PX);
   const activeSectionId = useActiveSection();
 
@@ -45,10 +46,15 @@ export const Header = () => {
       )}
     >
       <Container className="flex items-center justify-between gap-7">
-        <a href={toAnchor(SECTION.top)} className="flex items-center gap-[13px]">
+        <a
+          href={toAnchor(SECTION.top)}
+          className="flex items-center gap-[13px]"
+        >
           <LogoMark />
           <span className="flex flex-col leading-[1.15]">
-            <span className="font-serif text-[24px] tracking-[.01em]">{SITE.fullName}</span>
+            <span className="font-serif text-[24px] tracking-[.01em]">
+              {SITE.fullName}
+            </span>
             <span className="mt-[3px] text-[13px] tracking-[.19em] uppercase opacity-62">
               пластический хирург
             </span>
@@ -58,9 +64,11 @@ export const Header = () => {
         <nav
           id="nav"
           className={cn(
-            "fixed inset-0 z-110 flex flex-col items-start justify-center gap-1.5 bg-cream px-pad text-ink transition-[translate,opacity] duration-550 ease-soft",
+            "fixed inset-0 z-110 flex flex-col items-stretch justify-center gap-1 bg-cream px-pad text-ink transition-[translate,opacity] duration-550 ease-soft",
             "md:pointer-events-auto md:static md:z-auto md:translate-y-0 md:flex-row md:items-center md:gap-[clamp(16px,2.1vw,34px)] md:bg-transparent md:px-0 md:text-inherit md:opacity-100 md:transition-none",
-            isMenuOpen ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0",
+            isMenuOpen
+              ? "translate-y-0 opacity-100"
+              : "pointer-events-none -translate-y-full opacity-0",
           )}
         >
           {NAV_LINKS.map(({ id, label }) => (
@@ -69,7 +77,7 @@ export const Header = () => {
               href={toAnchor(id)}
               onClick={closeMenu}
               className={cn(
-                "relative py-2 font-serif text-[clamp(36px,8.5vw,52px)] font-light opacity-90 transition-opacity",
+                "relative py-1.5 font-serif text-[28px] font-light opacity-90 transition-opacity",
                 "md:py-1 md:font-sans md:text-[16px] md:font-normal md:tracking-[.09em] md:uppercase md:hover:opacity-100",
                 "md:after:absolute md:after:bottom-0 md:after:left-0 md:after:h-px md:after:w-full md:after:origin-left md:after:bg-current md:after:transition-transform md:after:duration-400 md:hover:after:scale-x-100",
                 id === activeSectionId
@@ -83,11 +91,17 @@ export const Header = () => {
           <a
             href={toAnchor(SECTION.contact)}
             onClick={closeMenu}
-            className={cn(buttonClassName({ variant: "solid" }), "mt-[34px] md:hidden")}
+            className={cn(
+              buttonClassName({ variant: "solid", size: "sm" }),
+              "mt-7 max-md:w-full max-md:px-4 max-md:text-[13px] max-md:tracking-[.04em] md:hidden",
+            )}
           >
             Записаться на консультацию
           </a>
-          <a href={SITE.phoneHref} className="mt-4 text-[19px] tracking-[.02em] md:hidden">
+          <a
+            href={SITE.phoneHref}
+            className="mt-4 text-[19px] tracking-[.02em] md:hidden"
+          >
             {SITE.phoneDisplay}
           </a>
         </nav>
@@ -101,7 +115,10 @@ export const Header = () => {
           </a>
           <a
             href={toAnchor(SECTION.contact)}
-            className={cn(buttonClassName({ variant: "outline", size: "sm" }), "max-md:hidden")}
+            className={cn(
+              buttonClassName({ variant: "outline", size: "sm" }),
+              "max-md:hidden",
+            )}
           >
             Записаться
           </a>
@@ -116,8 +133,18 @@ export const Header = () => {
               isMenuOpen && "text-ink",
             )}
           >
-            <span className={cn(BURGER_LINE, isMenuOpen ? "rotate-45" : "-translate-y-1")} />
-            <span className={cn(BURGER_LINE, isMenuOpen ? "-rotate-45" : "translate-y-1")} />
+            <span
+              className={cn(
+                BURGER_LINE,
+                isMenuOpen ? "rotate-45" : "-translate-y-1",
+              )}
+            />
+            <span
+              className={cn(
+                BURGER_LINE,
+                isMenuOpen ? "-rotate-45" : "translate-y-1",
+              )}
+            />
           </button>
         </div>
       </Container>

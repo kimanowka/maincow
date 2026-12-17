@@ -1,5 +1,3 @@
-import backdropImage from "../../assets/hero-backdrop.jpg";
-import portraitImage from "../../assets/hero-doctor.webp";
 import { SECTION, toAnchor } from "../../config/sections";
 import { EXTERNAL_LINK_PROPS, SITE } from "../../config/site";
 import { cn } from "../../utils/cn";
@@ -39,56 +37,52 @@ export const Hero = () => (
     className="relative isolate flex min-h-svh items-end overflow-hidden bg-ink"
   >
     <img
-      src={backdropImage}
-      alt=""
-      className="absolute inset-0 size-full object-cover"
+      src="/og.jpg?v=3"
+      alt="Портрет пластического хирурга Александра Манько"
+      fetchPriority="high"
+      className="absolute inset-0 size-full object-cover object-[right_center] md:object-[62%_center]"
     />
-    <div className="pointer-events-none absolute inset-x-0 top-12 bottom-0 z-1 flex justify-center md:top-16 md:bottom-6 md:items-end">
-      <img
-        src={portraitImage}
-        alt="Портрет пластического хирурга Александра Манько"
-        fetchPriority="high"
-        className="h-[108%] w-auto max-w-[min(148vw,860px)] object-cover object-[center_12%] md:h-auto md:max-h-full md:max-w-[min(48vw,620px)] md:object-contain md:object-bottom"
-      />
-    </div>
     <div
       className="absolute inset-0 z-2"
       style={{ background: VEIL_BACKGROUND }}
     />
 
-    <div className="relative z-3 mx-auto w-full max-w-site px-pad pb-24 text-cream md:pr-[calc(var(--spacing-pad)+70px)] md:pb-[clamp(56px,8vw,110px)]">
+    <div className="relative z-3 mx-auto w-full max-w-site px-pad pb-16 text-cream md:pr-[calc(var(--spacing-pad)+70px)] md:pb-[clamp(56px,8vw,110px)]">
       <div className="[text-shadow:0_2px_18px_rgb(12_10_8/.72),0_1px_2px_rgb(12_10_8/.55)]">
-        <Eyebrow light className="text-[11px] sm:text-[15px]">
+        <Eyebrow light className="mb-2 text-[11px] sm:mb-3.5 sm:text-[15px]">
           Эстетическая хирургия · Санкт‑Петербург
         </Eyebrow>
-        <h1 className="mb-[26px] flex flex-col font-serif text-[clamp(64px,17vw,108px)] leading-[.88] font-light tracking-[-.025em] sm:text-[clamp(72px,13vw,184px)]">
+        <h1 className="mb-2 flex flex-col font-serif text-[clamp(40px,11vw,52px)] leading-[.92] font-light tracking-[-.025em] sm:mb-[26px] sm:text-[clamp(72px,13vw,184px)] sm:leading-[.88]">
           <span>{SITE.firstName}</span>
-          <span className="pl-[clamp(0px,6vw,86px)] opacity-94">{SITE.lastName}</span>
+          <span className="opacity-94">{SITE.lastName}</span>
         </h1>
-        <p className="mb-10 max-w-[560px] text-[clamp(18px,1.5vw,22px)] leading-[1.7] font-light text-cream/78">
-          Пластический хирург.
+        <p className="mb-4 max-w-[560px] text-[16px] leading-snug font-light text-cream/78 sm:mb-10 sm:text-[clamp(18px,1.5vw,22px)] sm:leading-[1.7]">
+          Пластический хирург
         </p>
       </div>
-      <div className="flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3.5">
         <a
           href={toAnchor(SECTION.contact)}
           className={cn(
             buttonClassName({ variant: "solid", size: "lg" }),
-            "max-md:bg-cream max-md:text-ink",
+            "max-md:h-12 max-md:bg-cream max-md:px-5 max-md:text-[15px] max-md:text-ink",
           )}
         >
           Оставить заявку
         </a>
         <a
           href={toAnchor(SECTION.documents)}
-          className={buttonClassName({ variant: "ghost", size: "lg" })}
+          className={cn(
+            buttonClassName({ variant: "ghost", size: "lg" }),
+            "max-md:h-12 max-md:px-5 max-md:text-[15px]",
+          )}
         >
           Образование и аттестаты
         </a>
       </div>
     </div>
 
-    <div className="absolute bottom-[38px] left-pad z-3 flex gap-3 md:right-[clamp(14px,2.4vw,40px)] md:bottom-[clamp(56px,8vw,110px)] md:left-auto md:flex-col">
+    <div className="absolute bottom-4 left-pad z-3 flex gap-2.5 md:right-[clamp(14px,2.4vw,40px)] md:bottom-[clamp(56px,8vw,110px)] md:left-auto md:flex-col md:gap-3">
       {RAIL_LINKS.map(({ href, label, Icon, isExternal }) => (
         <a
           key={label}
@@ -96,7 +90,7 @@ export const Hero = () => (
           aria-label={label}
           title={label}
           {...(isExternal && EXTERNAL_LINK_PROPS)}
-          className="grid size-[46px] place-items-center rounded-full border border-cream/30 text-cream/92 transition duration-350 ease-soft hover:-translate-y-0.5 hover:border-cream hover:bg-cream hover:text-ink"
+          className="grid size-10 place-items-center rounded-full border border-cream/30 text-cream/92 transition duration-350 ease-soft hover:-translate-y-0.5 hover:border-cream hover:bg-cream hover:text-ink md:size-[46px]"
         >
           <Icon />
         </a>
