@@ -1,0 +1,11 @@
+{
+	email drmanko@yandex.ru
+}
+
+www.maincow.ru {
+	redir https://maincow.ru{uri} permanent
+}
+
+maincow.ru {
+	reverse_proxy app:8080
+}

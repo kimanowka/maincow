@@ -3,8 +3,8 @@ services:
     image: ${APP_IMAGE:?set in .env by the deploy}
     restart: unless-stopped
     mem_limit: 128m
-    ports:
-      - "80:8080"
+    expose:
+      - "8080"
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/health"]
       interval: 10s
@@ -12,3 +12,24 @@ services:
       retries: 10
     logging:
       options: { max-size: 10m, max-file: "3" }
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    mem_limit: 128m
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging:
+      options: { max-size: 10m, max-file: "3" }
+
+volumes:
+  caddy_data:
+  caddy_config:
