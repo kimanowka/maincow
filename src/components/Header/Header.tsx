@@ -12,7 +12,7 @@ import { NAV_LINKS } from "./navLinks";
 const STUCK_OFFSET_PX = 60;
 
 const BURGER_LINE =
-  "absolute top-1/2 left-1/2 h-[1.4px] w-4 -translate-x-1/2 bg-current transition-all duration-400 ease-soft";
+  "absolute top-1/2 left-1/2 h-[1.4px] w-4 -translate-x-1/2 bg-current transition-transform duration-200 ease-out";
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -38,13 +38,22 @@ export const Header = () => {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-100 border-b transition-all duration-450 ease-soft",
+        "fixed inset-x-0 top-0 z-100 border-b transition-[background-color,border-color,color,padding] duration-300 ease-soft",
         isStuck
           ? "border-line bg-cream/92 py-3.5 text-ink"
           : "border-transparent py-[22px] text-cream",
-        isStuck && !isMenuOpen && "backdrop-blur-[14px] backdrop-saturate-120",
       )}
     >
+      {/* Размытие на самой шапке делает её контейнером для fixed-меню и задерживает открытие. */}
+      <div
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-0 -z-10",
+          isStuck &&
+            !isMenuOpen &&
+            "backdrop-blur-[14px] backdrop-saturate-120",
+        )}
+      />
       <Container className="flex items-center justify-between gap-7">
         <a
           href={toAnchor(SECTION.top)}
@@ -64,11 +73,11 @@ export const Header = () => {
         <nav
           id="nav"
           className={cn(
-            "fixed inset-0 z-110 flex flex-col items-stretch justify-center gap-1 bg-cream px-pad text-ink transition-[translate,opacity] duration-550 ease-soft",
-            "md:pointer-events-auto md:static md:z-auto md:translate-y-0 md:flex-row md:items-center md:gap-[clamp(16px,2.1vw,34px)] md:bg-transparent md:px-0 md:text-inherit md:opacity-100 md:transition-none",
+            "fixed inset-0 z-110 flex flex-col items-stretch justify-center gap-1 bg-cream px-pad text-ink transition-transform duration-300 ease-out",
+            "md:pointer-events-auto md:static md:z-auto md:translate-y-0 md:flex-row md:items-center md:gap-[clamp(16px,2.1vw,34px)] md:bg-transparent md:px-0 md:text-inherit md:transition-none",
             isMenuOpen
-              ? "translate-y-0 opacity-100"
-              : "pointer-events-none -translate-y-full opacity-0",
+              ? "translate-y-0"
+              : "pointer-events-none -translate-y-full",
           )}
         >
           {NAV_LINKS.map(({ id, label }) => (
@@ -129,7 +138,7 @@ export const Header = () => {
             aria-controls="nav"
             onClick={() => setIsMenuOpen((open) => !open)}
             className={cn(
-              "relative z-120 size-11 cursor-pointer rounded-full border border-current opacity-90 md:hidden",
+              "relative z-120 size-11 cursor-pointer touch-manipulation rounded-full border border-current opacity-90 md:hidden",
               isMenuOpen && "text-ink",
             )}
           >

@@ -21,7 +21,7 @@ export const About = () => (
         <br />
         слышно пациента
       </Heading>
-      <div className="columns-1 gap-x-14 text-justify text-[21px] leading-[1.75] hyphens-auto text-ink-soft md:columns-2">
+      <div className="columns-1 gap-x-14 text-[21px] leading-[1.75] text-ink-soft md:columns-2">
         {PARAGRAPHS.map((paragraph) => (
           <p key={paragraph} className="mb-6 break-inside-avoid last:mb-0">
             {paragraph}
